@@ -1,0 +1,465 @@
+/*
+Theme Name: Olinek Last Minute Child
+Theme URI: http://example.com/olinek-child
+Description: Motyw potomny dla systemu rezerwacji Olinek (Last Minute)
+Author: Antigravity
+Author URI: http://example.com
+Template: storefront
+Version: 1.5.0
+*/
+
+/* ==========================================================================
+   Medical UI - Last Minute Booking System
+   ========================================================================== */
+
+:root {
+    --olinek-green: #2ecc71;
+    --olinek-green-hover: #27ae60;
+    --olinek-text: #2c3e50;
+    --olinek-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+body {
+    background-color: #f4f7f6;
+    color: var(--olinek-text);
+    overflow-x: hidden;
+    /* Prevent horizontal scroll */
+}
+
+/* Fix Focus Outlines (remove purple, use green) */
+*:focus {
+    outline-color: var(--olinek-green) !important;
+}
+
+button:focus,
+input:focus,
+textarea:focus,
+select:focus,
+a:focus {
+    outline-color: var(--olinek-green) !important;
+    outline-width: 2px;
+}
+
+/* ==========================================================================
+   WooCommerce Global Accent Colors (Override Purple)
+   ========================================================================== */
+
+.star-rating span:before,
+.quantity .plus,
+.quantity .minus,
+p.stars a:hover:after,
+p.stars a:after,
+.star-rating span:before,
+.woocommerce-info,
+.woocommerce-message,
+button.button.alt,
+.button.alt,
+.widget_price_filter .ui-slider .ui-slider-range,
+.widget_price_filter .ui-slider .ui-slider-handle {
+    background-color: var(--olinek-green) !important;
+    color: #fff !important;
+}
+
+/* Checkbox - transparent background, white check circle */
+#payment .payment_methods li input[type=radio]:first-child:checked+label:before {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    box-shadow: inset 0 0 0 4px #ffffff !important;
+    color: var(--olinek-green) !important;
+}
+
+a.button.alt:hover,
+button.button.alt:hover,
+input.button.alt:hover {
+    background-color: var(--olinek-green-hover) !important;
+}
+
+
+/* Layout: Max-width 768px */
+.col-full,
+#primary,
+.site-main {
+    max-width: 768px !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+    float: none !important;
+    box-sizing: border-box;
+    /* Critical for padding */
+}
+
+/* Cleanup */
+#secondary,
+.widget-area,
+.storefront-breadcrumb,
+.woocommerce-products-header,
+.storefront-sorting,
+.site-header .site-search,
+.site-header .site-header-cart,
+.site-header .secondary-navigation,
+.site-header .main-navigation,
+.storefront-handheld-footer-bar {
+    display: none !important;
+}
+
+/* Header */
+.site-branding .site-title a,
+.site-branding .site-title a:hover,
+.site-branding .site-title a:visited,
+.site-branding .site-title a:focus {
+    color: #000 !important;
+    text-decoration: none;
+}
+
+/* Header & Footer */
+.site-header {
+    background: #fff;
+    padding: 1rem 0;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.site-branding {
+    width: 100% !important;
+    text-align: center;
+    margin: 0 auto;
+}
+
+.site-footer {
+    padding: 20px 0;
+    margin-top: 40px;
+    background: transparent;
+}
+
+.site-info {
+    text-align: center;
+    color: #999;
+}
+
+.site-info a {
+    display: none;
+}
+
+
+/* ==========================================================================
+   Card Styling (The Main Link)
+   ========================================================================== */
+
+ul.products {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 0;
+}
+
+/* Reset LI styles */
+ul.products li.product {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    float: none !important;
+}
+
+/* The Link acts as the Card Container */
+a.olinek-card-link {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #ffffff;
+    padding: 20px 25px;
+    border-radius: 16px;
+    box-shadow: var(--olinek-shadow);
+    border-left: 6px solid var(--olinek-green);
+    text-decoration: none;
+    /* No underline */
+    color: inherit;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+a.olinek-card-link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+    background: #ffffff;
+    color: inherit;
+}
+
+/* --- Left: Image --- */
+.olinek-card-left {
+    flex: 0 0 90px;
+    margin-right: 20px;
+}
+
+.therapist-image-wrapper img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #eef2f3;
+    display: block !important;
+}
+
+/* --- Right: Price + Button --- */
+.olinek-card-right {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    text-align: right;
+    margin-left: 15px;
+}
+
+/* Sale badge positioning - move to center section above title */
+.olinek-card-center {
+    position: relative;
+}
+
+.onsale {
+    position: static !important;
+    margin: 0 0 8px 0 !important;
+    order: -1;
+    border: 2px solid var(--olinek-green) !important;
+    background-color: transparent !important;
+    color: var(--olinek-green) !important;
+    display: inline-block !important;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    max-width: fit-content !important;
+    width: auto !important;
+}
+
+/* Make center section use flexbox to control order */
+.olinek-card-center {
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Center: Info --- */
+.olinek-card-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.therapist-name {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #2c3e50;
+    margin-bottom: 5px;
+    line-height: 1.2;
+}
+
+.olinek-product-title {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #5d6d7e;
+    margin: 0;
+    padding: 0;
+}
+
+.olinek-price .price {
+    font-size: 1.2rem;
+    color: var(--olinek-green);
+    font-weight: 700;
+    margin-top: 5px;
+    display: block;
+}
+
+/* --- Fake Button --- */
+.fake-button {
+    background-color: var(--olinek-green);
+    color: #fff;
+    border-radius: 30px;
+    padding: 12px 25px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    display: inline-block;
+    transition: background 0.3s;
+}
+
+a.olinek-card-link:hover .fake-button {
+    background-color: var(--olinek-green-hover);
+}
+
+
+
+/* ==========================================================================
+   Checkout Styling
+   ========================================================================== */
+
+/* Target BOTH standard Button and Block Button */
+body.woocommerce-checkout #place_order,
+body.woocommerce-checkout .wc-block-components-checkout-place-order-button,
+body.woocommerce-checkout .wp-block-button__link {
+    background-color: var(--olinek-green) !important;
+    background: var(--olinek-green) !important;
+    /* Force override gradient */
+    color: #fff !important;
+    border-radius: 30px !important;
+    padding: 15px 30px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    font-size: 1rem !important;
+    width: 100%;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+body.woocommerce-checkout #place_order:hover,
+body.woocommerce-checkout .wc-block-components-checkout-place-order-button:hover,
+body.woocommerce-checkout .wp-block-button__link:hover {
+    background-color: var(--olinek-green-hover) !important;
+    background: var(--olinek-green-hover) !important;
+}
+
+/* CRITICAL: Hide billing section heading */
+body.woocommerce-checkout .woocommerce-billing-fields h3 {
+    display: none !important;
+}
+
+/* Hide ALL individual billing fields */
+body.woocommerce-checkout .woocommerce-billing-fields .form-row {
+    display: none !important;
+}
+
+/* Show ONLY email field */
+body.woocommerce-checkout #billing_email_field {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Single Column Checkout Layout */
+body.woocommerce-checkout .woocommerce {
+    max-width: 768px;
+    margin: 0 auto;
+}
+
+body.woocommerce-checkout .woocommerce-billing-fields,
+body.woocommerce-checkout .woocommerce-additional-fields,
+body.woocommerce-checkout #order_review,
+body.woocommerce-checkout #payment {
+    width: 100% !important;
+    float: none !important;
+    margin-bottom: 2rem;
+}
+
+/* Make checkout form single column */
+body.woocommerce-checkout form.checkout {
+    display: flex;
+    flex-direction: column;
+}
+
+body.woocommerce-checkout #customer_details {
+    width: 100% !important;
+    float: none !important;
+}
+
+body.woocommerce-checkout #order_review_heading,
+body.woocommerce-checkout #order_review {
+    width: 100% !important;
+    float: none !important;
+}
+
+/* Green accents instead of purple */
+body.woocommerce-checkout a,
+body.woocommerce-checkout .woocommerce-info a,
+body.woocommerce-checkout .woocommerce-message a {
+    color: var(--olinek-green) !important;
+}
+
+body.woocommerce-checkout a:hover {
+    color: var(--olinek-green-hover) !important;
+}
+
+/* Style email input field */
+body.woocommerce-checkout #billing_email_field input {
+    border: 2px solid #eef2f3;
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-size: 1rem;
+    width: 100%;
+}
+
+body.woocommerce-checkout #billing_email_field input:focus {
+    border-color: var(--olinek-green);
+    outline: none;
+}
+
+
+/* ==========================================================================
+   "No Products" Message Styling
+   ========================================================================== */
+
+.woocommerce-info,
+.woocommerce-no-products-found {
+    background-color: var(--olinek-green) !important;
+    color: #fff !important;
+    border-left: 6px solid var(--olinek-green-hover) !important;
+    border-radius: 12px !important;
+    padding: 20px 25px !important;
+    box-shadow: var(--olinek-shadow);
+}
+
+.woocommerce-info::before,
+.woocommerce-no-products-found::before {
+    color: #fff !important;
+}
+
+
+
+
+
+
+/* ==========================================================================
+   Responsive (Mobile)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+
+    /* Padding Fix needed for mobile container */
+    .col-full {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+
+    a.olinek-card-link {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px 20px;
+        align-items: center;
+    }
+
+    .olinek-card-left {
+        margin-right: 0;
+        margin-bottom: 15px;
+        order: 1;
+    }
+
+    .olinek-card-center {
+        width: 100%;
+        margin-bottom: 20px;
+        align-items: center;
+        order: 2;
+    }
+
+    .olinek-card-right {
+        margin-left: 0;
+        width: 100%;
+        order: 3;
+    }
+
+    .fake-button {
+        width: 100%;
+        display: block;
+        text-align: center;
+    }
+}
